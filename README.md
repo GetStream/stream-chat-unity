@@ -52,6 +52,21 @@ IL2CPP is supported :rocket:
 ## WebGL
 WebGL is supported :rocket:
 
+## Current Version
+
+**v5** is the current major version. Read the [documentation](https://getstream.io/chat/docs/unity/), find the latest release on the [releases page](https://github.com/GetStream/stream-chat-unity/releases), and follow the [migration guide](https://getstream.io/chat/docs/unity/migration-guide-to-5x/) to upgrade from v4.
+
+Newer features include:
+
+- **Polls**: create polls and vote
+- **Pinned messages**: pin messages and read a channel's pinned messages
+- **Threads**: query threads and load their replies
+- **Message search**: search messages across the channels a user can access
+- **Message translation**: translate a message into a given language
+- **Custom events**: send your own events to everyone watching a channel
+- **Partial updates**: update some fields of a message or a channel without overwriting the rest
+- **Pause and resume**: disconnect while the app is in the background, and catch up on reconnect
+
 ## Free for Indie Developers
 
 Stream is free for most side and hobby projects. You can use Stream Chat for free with less than five team members and no more than $10,000 in monthly revenue. Visit our website and [apply for the Makers Account](https://getstream.io/maker-account/).
