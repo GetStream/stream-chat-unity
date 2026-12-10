@@ -32,13 +32,13 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install Git
         run: git config --global --add safe.directory /github/workspace
 
       - name: Free Disk space
-        uses: jlumbroso/free-disk-space@v1.2.0
+        uses: jlumbroso/free-disk-space@76866dbe54312617f00798d1762df7f43def6e5c # v1.2.0
         with:
           dotnet: false
 
@@ -57,7 +57,7 @@ jobs:
           rm -f Packages/packages-lock.json
 
       - name: Prepare project for IL2CPP runtime tests
-        uses: game-ci/unity-builder@v4
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00 # v4.8.2
         env:
           UNITY_EMAIL: ${{ vars.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
@@ -126,7 +126,7 @@ jobs:
       # Test steps are pinned to v4.3.1 (0ff419b913a3630032cbe0de48a0099b5a9f0ed9), the action
       # daily CI ran before the tag move. v4.3.1 has no cliVersion input.
       - name: Run runtime tests in IL2CPP player
-        uses: game-ci/unity-test-runner@v4.3.1
+        uses: game-ci/unity-test-runner@0ff419b913a3630032cbe0de48a0099b5a9f0ed9 # v4.3.1
         id: runtime_tests
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -140,7 +140,7 @@ jobs:
         timeout-minutes: 90
 
       - name: Upload Runtime Test Results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: Runtime_Test_Results_IL2CPP
@@ -150,7 +150,7 @@ jobs:
         run: bash .github/workflows/scripts/assert-tests-ran.sh artifacts/playmode-results.xml
 
       - name: Notify Slack if failed
-        uses: voxmedia/github-action-slack-notify-build@v1
+        uses: voxmedia/github-action-slack-notify-build@a16c99c8c65bf5de29482033b665fb8656ba99a0 # v1
         if: always() && failure()
         with:
           channel_id: C07KW7ZCJ6T
@@ -193,7 +193,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set Test Data Set Index
         run: |
@@ -207,7 +207,7 @@ jobs:
         run: git config --global --add safe.directory /github/workspace
 
       - name: Free Disk space
-        uses: jlumbroso/free-disk-space@v1.2.0
+        uses: jlumbroso/free-disk-space@76866dbe54312617f00798d1762df7f43def6e5c # v1.2.0
         with:
           dotnet: false
 
@@ -265,7 +265,7 @@ jobs:
           rm -f Packages/packages-lock.json
 
       - name: Enable Tests
-        uses: game-ci/unity-builder@v4
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00 # v4.8.2
         env:
           UNITY_EMAIL: ${{ vars.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
@@ -280,7 +280,7 @@ jobs:
       # creation. Pinned to v4.3.1; see the runtime-tests job comment.
       - name: Run Tests (Attempt 1)
         id: run_tests_1
-        uses: game-ci/unity-test-runner@v4.3.1
+        uses: game-ci/unity-test-runner@0ff419b913a3630032cbe0de48a0099b5a9f0ed9 # v4.3.1
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ vars.UNITY_EMAIL }}
@@ -300,7 +300,7 @@ jobs:
       - name: Run Tests (Attempt 2)
         id: run_tests_2
         if: steps.run_tests_1.outcome == 'failure'
-        uses: game-ci/unity-test-runner@v4.3.1
+        uses: game-ci/unity-test-runner@0ff419b913a3630032cbe0de48a0099b5a9f0ed9 # v4.3.1
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ vars.UNITY_EMAIL }}
@@ -320,7 +320,7 @@ jobs:
       - name: Run Tests (Attempt 3)
         id: run_tests_3
         if: steps.run_tests_2.outcome == 'failure'
-        uses: game-ci/unity-test-runner@v4.3.1
+        uses: game-ci/unity-test-runner@0ff419b913a3630032cbe0de48a0099b5a9f0ed9 # v4.3.1
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ vars.UNITY_EMAIL }}
@@ -333,7 +333,7 @@ jobs:
         timeout-minutes: 60
 
       - name: Upload Test Results as Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: Test_Results_${{ env.RUNNER_ID }}
@@ -343,7 +343,7 @@ jobs:
         run: bash .github/workflows/scripts/assert-tests-ran.sh artifacts/editmode-results.xml
 
       - name: Free Disk space
-        uses: jlumbroso/free-disk-space@v1.2.0
+        uses: jlumbroso/free-disk-space@76866dbe54312617f00798d1762df7f43def6e5c # v1.2.0
         if: matrix.target_platform == 'android' || matrix.target_platform == 'ios'
         with:
           dotnet: false
@@ -358,7 +358,7 @@ jobs:
       # passed, so only the player build is repeated.
       - name: Build Sample Project (Attempt 1)
         id: build_sample_1
-        uses: game-ci/unity-builder@v4
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00 # v4.8.2
         continue-on-error: true
         env:
           UNITY_EMAIL: ${{ vars.UNITY_EMAIL }}
@@ -379,7 +379,7 @@ jobs:
 
       - name: Build Sample Project (Attempt 2)
         if: steps.build_sample_1.outcome == 'failure'
-        uses: game-ci/unity-builder@v4
+        uses: game-ci/unity-builder@4423ee75828dff56037d1d1cfdac6b68e3a6ba00 # v4.8.2
         env:
           UNITY_EMAIL: ${{ vars.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
@@ -391,13 +391,13 @@ jobs:
           allowDirtyBuild: true #Needed because the import process may update ProjectSettings
 
       - name: Upload Build as Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Build_${{ env.BUILD_NAME }}
           path: ${{ github.workspace }}/SampleAppBuild/${{ env.BUILD_NAME }}
 
       - name: Notify Slack if failed
-        uses: voxmedia/github-action-slack-notify-build@v1
+        uses: voxmedia/github-action-slack-notify-build@a16c99c8c65bf5de29482033b665fb8656ba99a0 # v1
         if: always() && failure()
         with:
           channel_id: C07KW7ZCJ6T
