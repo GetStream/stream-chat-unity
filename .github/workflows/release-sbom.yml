@@ -1,0 +1,58 @@
+name: Release SBOM
+
+# Attaches a CycloneDX SBOM of the release, stream-chat-unity-<version>.cdx.json, to the GitHub release.
+# A release event runs this file as it is in the released tag. Run it by hand to add the SBOM to an
+# earlier release; the tag's own .github/sbom is used if it has one, otherwise this branch's.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag, e.g. v5.8.0'
+        required: true
+
+permissions: {}
+
+jobs:
+  sbom:
+    name: Attach SBOM
+    runs-on: { group: github-public-amd64 }
+    # The SBOM must never hold up or fail a release.
+    continue-on-error: true
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - name: Checkout SBOM tooling
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: tooling
+          sparse-checkout: .github/sbom
+          persist-credentials: false
+
+      - name: Checkout release
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          path: release
+          persist-credentials: false
+
+      - name: Generate SBOM
+        run: |
+          if [ ! -f release/.github/sbom/vendored-dependencies.json ]; then
+            mkdir -p release/.github
+            cp -R tooling/.github/sbom release/.github/sbom
+          fi
+          version="${TAG#v}"
+          file="stream-chat-unity-$version.cdx.json"
+          python3 release/.github/sbom/sbom.py check
+          python3 release/.github/sbom/sbom.py generate --version "$version" --tag "$TAG" --output "$file"
+          echo "SBOM_FILE=$file" >> "$GITHUB_ENV"
+
+      - name: Attach SBOM to the release
+        run: gh release upload "$TAG" "$SBOM_FILE" --clobber --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
