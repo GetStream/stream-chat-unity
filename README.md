@@ -46,6 +46,14 @@ The **Stream Chat SDK** is the official Unity SDK for [Stream Chat](https://gets
 - **Typing indicators** See who's currently writing a new message
 - **Fully open-source**: Complete access to the SDK source code here on GitHub
 
+## Quick Links
+
+- [Register](https://getstream.io/chat/trial/) to get an API key for Stream Chat
+- [Unity Chat Tutorial](https://getstream.io/chat/unity/tutorial/)
+- [AI Agent Skills](https://getstream.io/agent-skills/docs/skills/stream-unity/) for Claude Code, Cursor, and Codex
+- [MCP Server](https://mcp.getstream.io/mcp)
+- [SDK Documentation](https://getstream.io/chat/docs/unity/?language=unity)
+
 ## IL2CPP
 IL2CPP is supported :rocket:
 
